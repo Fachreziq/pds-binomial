@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-app = Flask(__name__, static_folder=".", static_url_path="")
+app = Flask(__name__, static_folder=None)
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip()
@@ -100,6 +100,10 @@ def sample_distribution(dist: str, p: dict, mean_fallback: float) -> float:
 @app.get("/")
 def index():
     return send_from_directory(".", "index.html")
+
+@app.get("/<any('app.js', 'style.css'):filename>")
+def assets(filename):
+    return send_from_directory(".", filename)
 
 
 @app.post("/api/calculate")
@@ -378,4 +382,4 @@ Buatlah respons JSON valid (tanpa markdown code block) dengan format persis:
 if __name__ == "__main__":
     port = int(os.getenv("PORT", "3000"))
     print(f"Backend Python ProbLab AI berjalan di http://127.0.0.1:{port}")
-    app.run(host="0.0.0.0", port=port, debug=True)
+    app.run(host="127.0.0.1", port=port, debug=False)

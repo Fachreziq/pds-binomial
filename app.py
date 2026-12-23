@@ -382,4 +382,4 @@ Buatlah respons JSON valid (tanpa markdown code block) dengan format persis:
 if __name__ == "__main__":
     port = int(os.getenv("PORT", "3000"))
     print(f"Backend Python ProbLab AI berjalan di http://127.0.0.1:{port}")
-    app.run(host="127.0.0.1", port=port, debug=False)
+    app = Flask(__name__, static_folder="public", static_url_path="")
